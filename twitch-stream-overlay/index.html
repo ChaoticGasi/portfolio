@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HouseTTV Portfolio — Interactive Demo</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/background.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <div class="portfolio-viewport">
+    <div class="portfolio-stage">
+      <main class="portfolio-canvas">
+        <div class="lava-background"></div>
+        <div class="portfolio-layer">
+      <div class="portfolio-title"><span>Interactive preview</span> HouseTTV stream package</div>
+      <div class="status-pill">Live demo</div>
+
+      <section class="demo-scene is-active" data-scene="gameplay">
+        <section class="frame game-frame full">
+          <img src="assets/portfolio-placeholders/gameplay.webp" alt="">
+          <div class="frame-label">Game capture</div>
+        </section>
+        <section class="frame webcam-frame corner">
+          <img src="assets/portfolio-placeholders/webcam.png" alt="">
+          <div class="frame-label">Camera</div>
+        </section>
+        <div class="mock-alert live" data-alert>
+          <div class="alert-label" data-alert-label>House crew / live event</div>
+          <div class="alert-text" data-alert-text>Thank you for following, <strong>Kevin</strong></div>
+          <div class="alert-sub" data-alert-sub>Welcome to the crew.</div>
+        </div>
+      </section>
+
+      <section class="demo-scene" data-scene="intermission">
+        <section class="frame webcam-frame fullscreen">
+          <img src="assets/portfolio-placeholders/webcam.png" alt="">
+          <div class="frame-label">Main camera</div>
+        </section>
+        <aside class="panel-card chat-card intermission">
+          <header class="card-heading">Live chat <span>Community</span></header>
+          <div class="mock-chat" data-chat></div>
+          <footer class="chat-footer">Chat source · 532 × 648</footer>
+        </aside>
+        <footer class="lower-third">
+          <div><strong>HouseTTV</strong><small>Intermission · Back in a moment</small></div>
+          <div class="social-mini"><div><span>Discord</span> Join the House</div></div>
+        </footer>
+      </section>
+
+      <section class="demo-scene" data-scene="widgets">
+        <section class="widgets-grid">
+          <div class="alert-stack">
+            <div class="mock-alert" data-alert-copy>
+              <div class="alert-label">House crew / live event</div>
+              <div class="alert-text">Thank you for following, <strong>Kevin</strong></div>
+              <div class="alert-sub">Welcome to the crew.</div>
+            </div>
+            <div class="mock-alert" style="border-color:#ffb347">
+              <div class="alert-label">Crew bomb incoming</div>
+              <div class="alert-text"><strong>Sarah</strong> gifted 5 subs</div>
+              <div class="alert-sub">The House just got louder.</div>
+            </div>
+            <div class="mock-alert" style="border-color:#ff3df2">
+              <div class="alert-label">Bits alert</div>
+              <div class="alert-text"><strong>Felix</strong> dropped 500 bits</div>
+              <div class="alert-sub">Chat-powered chaos fund.</div>
+            </div>
+            <div class="mock-alert">
+              <div class="alert-label">Raid detected</div>
+              <div class="alert-text"><strong>Nova</strong> raided the House</div>
+              <div class="alert-sub">34 viewers incoming.</div>
+            </div>
+          </div>
+          <div class="widget-side">
+            <aside class="panel-card chat-card">
+              <header class="card-heading">Live chat <span>Styled skin</span></header>
+              <div class="mock-chat" data-chat></div>
+              <footer class="chat-footer">Chat source · 457 × 648</footer>
+            </aside>
+            <aside class="panel-card event-card">
+              <h2>Event list</h2>
+              <div class="event-row">Sarah gifted 5 subs <span>Gift</span></div>
+              <div class="event-row">Nova raided the House <span>Raid</span></div>
+              <div class="event-row">Kevin followed <span>Follow</span></div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <nav class="interactive-controls" aria-label="Portfolio demo scenes">
+        <button class="is-active" type="button" data-target="gameplay">Gameplay</button>
+        <button type="button" data-target="intermission">Intermission</button>
+        <button type="button" data-target="widgets">Widgets</button>
+      </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/background.js"></script>
+  <script src="stage-scale.js?v=2"></script>
+  <script src="interactive-demo.js"></script>
+</body>
+</html>

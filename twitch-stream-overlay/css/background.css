@@ -1,0 +1,93 @@
+.lava-background {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 64% 8%, rgba(216, 50, 23, 0.16), transparent 28%),
+    linear-gradient(120deg, #070907, var(--color-charcoal) 55%, #0b0d0a);
+}
+
+.lava-background canvas {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  filter: saturate(1.06) contrast(1.03);
+  transform: scale(1.02);
+}
+
+.lava-background::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 11, 9, 0.52), transparent 37%, rgba(9, 11, 9, 0.08) 72%, rgba(9, 11, 9, 0.28)),
+    radial-gradient(circle at center, transparent 34%, rgba(4, 5, 4, 0.45) 125%);
+  content: "";
+  pointer-events: none;
+}
+
+.lava-background::after {
+  position: absolute;
+  z-index: 3;
+  inset: -50%;
+  background-image:
+    radial-gradient(circle, rgba(255, 240, 201, 0.18) 0 0.55px, transparent 0.8px),
+    radial-gradient(circle, rgba(0, 0, 0, 0.45) 0 0.7px, transparent 1px);
+  background-position: 0 0, 4px 6px;
+  background-size: 7px 7px, 9px 9px;
+  content: "";
+  opacity: 0.2;
+  pointer-events: none;
+  transform: rotate(0.001deg);
+  animation: grain-shift 0.28s steps(2) infinite;
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atmosphere::before,
+.atmosphere::after {
+  position: absolute;
+  border: 1px solid rgba(255, 90, 37, 0.3);
+  border-radius: 48% 52% 37% 63% / 61% 35% 65% 39%;
+  content: "";
+  filter: drop-shadow(0 0 16px rgba(255, 90, 37, 0.12));
+  animation: atmosphere-drift 18s ease-in-out infinite alternate;
+}
+
+.atmosphere::before {
+  top: 9%;
+  right: 11%;
+  width: 28vw;
+  height: 28vw;
+}
+
+.atmosphere::after {
+  bottom: -12%;
+  left: 27%;
+  width: 24vw;
+  height: 18vw;
+  animation-delay: -9s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate3d(-2%, -1%, 0); }
+  25% { transform: translate3d(1%, 2%, 0); }
+  50% { transform: translate3d(2%, -2%, 0); }
+  75% { transform: translate3d(-1%, 1%, 0); }
+  100% { transform: translate3d(0, -1%, 0); }
+}
+
+@keyframes atmosphere-drift {
+  to {
+    border-radius: 62% 38% 58% 42% / 42% 57% 43% 58%;
+    transform: translate3d(24px, -18px, 0) rotate(9deg) scale(1.06);
+  }
+}
